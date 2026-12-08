@@ -1,0 +1,489 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>京阪親子春遊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a family trip shared with travel buddies
+   IDEA a hand-drawn picture-book travel notebook: thick ink outlines, flat colour, stamps
+   PICTURE spring Kansai scene: Yasaka pagoda, sakura, Osaka castle, HARUKA train crossing
+   COLOUR washi #FFFCF6, ink #3E3A39, coral / yamabuki / mizu / wakatake
+   TYPE Huninn for everything
+   LAYOUT sticky nav; hero picture band + title + countdown; flights; day tabs over timeline; checklist + stays */
+:root{color-scheme:light;--bg:#FFFCF6;--ink:#3E3A39;--soft:#6B6563;--coral:#F2A497;--yama:#F6D27A;--mizu:#A8D3E6;--take:#B9DAA5;--paper:#FFFFFF;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Huninn","jf-openhuninn","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+nav .logo{font-size:18px;margin-right:auto;white-space:nowrap;padding-right:8px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:999px;border:2px solid transparent;white-space:nowrap;font-size:15px}
+nav a.on{background:var(--yama);border-color:var(--ink)}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.15;letter-spacing:-.01em}
+section{padding-block:clamp(28px,5vw,56px)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+h2 svg{width:36px;height:36px;flex:none}
+.card{background:var(--paper);border:var(--line);border-radius:24px}
+/* hero */
+.hero{padding-top:20px}
+.scene{border:var(--line);border-radius:28px;overflow:hidden;background:#BFE0EE;aspect-ratio:16/8;position:relative}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.htxt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:end;margin-top:20px}
+.htxt h1{font-size:clamp(34px,6vw,52px)}
+.htxt p{margin:8px 0 0;color:var(--soft);font-size:17px}
+.count{background:var(--coral);border:var(--line);border-radius:22px;padding:12px 20px;text-align:center}
+.count b{font-weight:400;font-size:clamp(40px,7vw,56px);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.count span{font-size:14px}
+/* flights */
+.flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
+.pass .main{padding:18px 20px}
+.pass .stub{border-left:3px dashed var(--ink);padding:18px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:96px}
+.pass.go .stub{background:var(--mizu)}.pass.back .stub{background:var(--take)}
+.pass .stub b{font-weight:400;font-size:24px;white-space:nowrap}
+.route{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+.route .ap{font-size:30px;line-height:1}
+.route .dash{flex:1;border-top:3px dotted var(--ink);position:relative;height:0}
+.route .dash svg{position:absolute;left:50%;top:-14px;width:28px;height:28px;margin-left:-14px;background:var(--paper)}
+.small{font-size:14px;color:var(--soft)}
+.pill{display:inline-block;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;background:var(--yama);white-space:nowrap}
+/* days */
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.tab{scroll-snap-align:start;flex:none;width:68px;padding:8px 0;text-align:center;border:var(--line);border-radius:18px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.tab b{display:block;font-weight:400;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tab span{font-size:13px}
+.tab[aria-selected=true]{background:var(--coral);transform:translateY(-3px)}
+.tab:focus-visible,.todo label:focus-within,nav a:focus-visible{outline:3px solid var(--mizu);outline-offset:2px}
+.dhead{display:flex;gap:16px;align-items:center;padding:16px 18px;background:var(--yama);margin-top:6px}
+.dhead svg{width:80px;height:64px;flex:none}
+.dhead .n{font-size:14px;color:var(--soft)}
+.dhead h3{font-size:clamp(22px,4vw,28px);margin:2px 0}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.92) translateY(10px);opacity:.2}100%{transform:none;opacity:1}}
+.tl{list-style:none;margin:22px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:var(--tw,64px) 22px minmax(0,1fr);gap:0 12px;position:relative;padding-bottom:18px}
+.tl li::before{content:"";position:absolute;left:var(--x,64px);top:24px;bottom:-2px;border-left:3px dotted var(--ink)}
+.tl li:last-child::before{display:none}
+.tl .t{font-size:15px;padding-top:6px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:52px}
+.tl .dot{width:18px;height:18px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);margin-top:9px;position:relative;z-index:1}
+.tl .must .dot{background:var(--coral)}
+.item{padding:10px 14px;border:var(--line);border-radius:16px;background:var(--paper)}
+.must .item{background:#FDEDE9}
+.item .row{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.item .what{font-size:17px}
+.item .note{font-size:14px;color:var(--soft);margin-top:2px}
+.item a{color:var(--ink);font-size:14px;text-decoration-thickness:2px;text-underline-offset:3px}
+.tag{font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:0 9px;white-space:nowrap;line-height:1.6}
+.tag.fly{background:var(--mizu)}.tag.rail{background:var(--take)}.tag.sub{background:#D9EDCB}.tag.bus{background:var(--yama)}.tag.taxi{background:#FBE7A9}.tag.walk{background:var(--coral)}.tag.eat{background:#F8C9BF}.tag.stay{background:var(--paper)}
+.star{font-size:13px;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 9px;white-space:nowrap;line-height:1.75}
+.draft{margin-top:4px;font-size:14px;color:var(--soft)}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:6px;align-items:start}
+.alt{padding:12px 16px}
+.alt summary{font-size:18px;cursor:pointer;list-style:none}
+.alt summary::-webkit-details-marker{display:none}
+.alt summary::after{content:" ▾";font-size:14px}
+.alt.rain{background:#E3F1F7}.alt.food{background:#FDEDE9}
+.alt ul{list-style:none;margin:8px 0 0;padding:0}
+.alt li{padding:8px 0;border-top:2px dashed #D8D2CC}
+.alt li span{display:block}
+.rsv{font-weight:400;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 7px;background:var(--yama);white-space:nowrap}
+.rsv.no{background:var(--paper)}
+.alt li em{font-style:normal;font-size:14px;color:var(--soft);display:block}
+.alt li a{color:var(--ink);font-size:14px;text-decoration-thickness:2px;text-underline-offset:3px}
+/* transit: picture-book watercolor notebook */
+.tsec{position:relative;background:radial-gradient(ellipse 60% 40% at 12% 8%,rgba(185,218,165,.35),transparent 70%),radial-gradient(ellipse 50% 35% at 90% 30%,rgba(168,211,230,.35),transparent 70%),radial-gradient(ellipse 55% 30% at 30% 95%,rgba(246,210,122,.25),transparent 70%);border-radius:36px}
+.tsec .lead{margin:-8px 0 18px;color:var(--soft)}
+.tday{background:#FFFDF8;border:2.5px solid #5A4A44;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:16px 18px 10px;margin-bottom:18px;box-shadow:4px 5px 0 rgba(122,90,76,.15)}
+.tday h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.tday h3 .dd{white-space:nowrap;background:var(--take);border:2px solid #5A4A44;border-radius:14px 6px 14px 6px;padding:0 10px;font-size:15px}
+.tday h3 svg{width:26px;height:26px;flex:none;margin-left:auto}
+.ttab{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.ttab th:nth-child(1){width:24%}.ttab th:nth-child(2){width:30%}.ttab th:nth-child(3){width:14%}
+.ttab th{font-weight:400;text-align:left;color:var(--soft);font-size:13px;padding:4px 8px;border-bottom:2px solid #D8CFC4}
+.ttab td{padding:9px 8px;border-bottom:2px dotted #D8CFC4;vertical-align:top}
+.ttab tr:last-child td{border-bottom:0}
+.ttab .tm{white-space:normal}
+.ttab .how .tag{margin-right:4px}
+.ttab .tm{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ttab .chk{color:#B0644F}
+.ttab .nt{color:var(--soft);font-size:14px}
+@media(max-width:600px){.ttab thead{display:none}.ttab tr{display:grid;gap:2px;padding:8px 0;border-bottom:2px dotted #D8CFC4}.ttab tr:last-child{border:0}.ttab td{border:0;padding:1px 2px}.ttab td.seg{font-size:16px}.ttab td.tm::before{content:"時間 ";color:var(--soft);font-size:13px}.ttab td.nt::before{content:"費用／備註 ";font-size:13px}}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px}
+.pcard{background:#FFFDF8;border:2.5px solid #5A4A44;border-radius:18px 225px 18px 255px/255px 18px 225px 18px;padding:16px 18px;box-shadow:4px 5px 0 rgba(122,90,76,.15)}
+.pcard h3{font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.pcard .v{font-size:13px;border:2px solid #5A4A44;border-radius:999px;padding:0 9px}
+.pcard .v.buy{background:var(--take)}.pcard .v.skip{background:#EDE6DD}.pcard .v.maybe{background:var(--yama)}
+.pcard p{margin:4px 0;font-size:15px}.pcard ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.ptip{margin-top:16px;background:#FDF3D9;border:2px dashed #C9A96E;border-radius:16px;padding:12px 16px;font-size:15px}
+/* a11y fixes */
+.pass .stub .small,.dhead .n,.dhead .small{color:var(--ink)}
+.ttab .chk{color:#9A4A36}
+nav a{padding:10px 14px}
+.alt summary{padding:8px 0}
+.item a,.alt li a{display:inline-block;padding:10px 0 4px;min-height:44px}
+.btn{min-height:44px;padding:9px 18px}
+/* todo + stays */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.todo{list-style:none;margin:0;padding:8px 0}
+.todo li{border-bottom:2px dashed #D8D2CC}.todo li:last-child{border:0}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:12px 18px;cursor:pointer;border-radius:12px}
+.todo input{appearance:none;flex:none;width:26px;height:26px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);margin:0;display:grid;place-items:center;cursor:pointer}
+.todo input:checked{background:var(--take)}
+.todo input:checked::after{content:"";width:7px;height:13px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.todo em{font-style:normal;font-size:13px;color:var(--soft);display:block}
+.prog{display:flex;align-items:center;gap:12px;padding:16px 18px 0}
+.bar{flex:1;height:14px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+.bar i{display:block;height:100%;background:var(--take);transition:width .3s}
+.stay{padding:18px 20px;margin-bottom:16px}
+.stay h3{font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stay dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:12px 0}
+.stay dt{color:var(--soft);font-size:14px;padding-top:2px}
+.stay dd{margin:0;overflow-wrap:anywhere}
+.btn{display:inline-block;color:var(--ink);text-decoration:none;border:var(--line);border-radius:999px;padding:6px 16px;background:var(--mizu);font-size:15px}
+.btn:active{transform:translateY(2px)}
+footer{border-top:var(--line);padding-block:24px;text-align:center;font-size:14px;color:var(--soft)}
+/* motion */
+.float{animation:float 5s ease-in-out infinite}
+.drift{animation:drift 40s linear infinite}
+.train{animation:train 14s linear infinite}
+.petal{animation:fall 9s linear infinite}
+.sway{transform-origin:320px 340px;animation:sway 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(900px)}}
+@keyframes train{from{transform:translateX(-420px)}to{transform:translateX(860px)}}
+@keyframes fall{from{transform:translate(0,-40px) rotate(0)}to{transform:translate(-60px,380px) rotate(300deg)}}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+.wave{animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-35deg)}}
+.steam{animation:steam 2.4s ease-out infinite}
+@keyframes steam{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-18px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.train{transform:translateX(540px)}}
+@media(max-width:600px){.htxt{grid-template-columns:1fr}.count{display:flex;align-items:baseline;gap:10px;justify-content:center}.scene{aspect-ratio:16/10}nav .logo{display:none}.dhead svg{width:60px;height:48px}}
+</style>
+
+<nav aria-label="頁面選單"><div class="wrap">
+  <span class="logo">京阪春遊 🌸</span>
+  <a href="#home" class="on">首頁</a><a href="#flight">航班</a><a href="#days">行程</a><a href="#transit">交通</a><a href="#todo">待辦</a><a href="#stay">住宿</a>
+</div></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 64 48"><g stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 22L5 9h8l9 13z" fill="#F2A497"/><path d="M8 22h40c8 0 12 3 12 6s-4 6-12 6H12c-4 0-6-3-6-6s1-6 2-6z" fill="#FFFCF6"/><path d="M27 31h12L30 44h-6z" fill="#A8D3E6"/><path d="M54 25c2 0 4 1 5 3h-6z" fill="#A8D3E6"/><circle cx="22" cy="27" r="1.8" fill="#A8D3E6"/><circle cx="29" cy="27" r="1.8" fill="#A8D3E6"/><circle cx="36" cy="27" r="1.8" fill="#A8D3E6"/><circle cx="43" cy="27" r="1.8" fill="#A8D3E6"/></g></symbol>
+  <symbol id="i-kyoto" viewBox="0 0 80 64"><circle cx="58" cy="16" r="9" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/><path d="M40 6v8M24 18h32l-6 6H30zM28 24h24v6H28zM20 30h40l-7 7H27zM26 37h28v7H26zM16 44h48l-8 7H24zM24 51h32v8H24z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 80 64"><path d="M8 24h64L60 14H20zM14 24h52v10H14zM18 34h44v20H18z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M8 58h64" stroke="#3E3A39" stroke-width="3"/><path d="M4 58c6-8 16-8 20 0" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/></symbol>
+  <symbol id="i-train" viewBox="0 0 80 64"><rect x="8" y="16" width="62" height="30" rx="12" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/><path d="M8 34h62" stroke="#F2A497" stroke-width="5"/><rect x="18" y="22" width="12" height="8" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><rect x="36" y="22" width="12" height="8" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><circle cx="24" cy="50" r="5" fill="#3E3A39"/><circle cx="56" cy="50" r="5" fill="#3E3A39"/><path d="M2 58h76" stroke="#3E3A39" stroke-width="3"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 80 64"><path d="M10 58h60V50H10zM16 50h48l-6-8H22zM24 42h32V32H24zM18 32h44l-8-8H26zM30 24h20V16H30zM26 16h28l-8-8H34z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M18 32h44M16 50h48M26 16h28" stroke="#B9DAA5" stroke-width="3"/><circle cx="66" cy="14" r="6" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 80 64"><path d="M10 32c14-20 40-20 52 0-12 20-38 20-52 0z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M62 32l12-12v24z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="28" r="3.5" fill="#3E3A39"/><path d="M34 22c4 6 4 14 0 20M44 20c4 7 4 17 0 24" fill="none" stroke="#3E3A39" stroke-width="2.5"/></symbol>
+  <symbol id="i-free" viewBox="0 0 80 64"><circle cx="40" cy="32" r="24" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/><path d="M28 34c4 6 20 6 24 0" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="26" r="3" fill="#3E3A39"/><circle cx="49" cy="26" r="3" fill="#3E3A39"/><circle cx="24" cy="34" r="4" fill="#F2A497"/><circle cx="56" cy="34" r="4" fill="#F2A497"/></symbol>
+  <symbol id="i-kobe" viewBox="0 0 80 64"><path d="M2 54c10-6 18 6 28 0s18 6 28 0 14 4 20 0v8H2z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M34 54l4-40h4l4 40z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M36 26c4-3 4-3 8 0M35 38c5-3 5-3 10 0" stroke="#3E3A39" stroke-width="2.5" fill="none"/><circle cx="64" cy="14" r="2.5" fill="#F6D27A"/><circle cx="14" cy="20" r="2.5" fill="#F6D27A"/><circle cx="60" cy="30" r="2" fill="#F6D27A"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 80 64"><circle cx="40" cy="28" r="20" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><ellipse cx="40" cy="28" rx="30" ry="7" fill="none" stroke="#3E3A39" stroke-width="3"/><path d="M34 14c-4 6 2 8 6 6s8 4 4 8M28 32c4-2 8 2 6 6" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.5"/><path d="M26 58h28l-4-10H30z" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 80 64"><path d="M16 22h48l-4 36H20z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M30 26v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#3E3A39" stroke-width="3"/><path d="M30 38h20" stroke="#FFFCF6" stroke-width="4"/></symbol>
+</svg>
+
+<header class="hero wrap" id="home">
+  <div class="scene" role="img" aria-label="京都八坂塔、櫻花樹、大阪城與 HARUKA 列車的插圖">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <filter id="wash" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feGaussianBlur in="d" stdDeviation=".35"/></filter>
+        <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter>
+        <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .22  0 0 0 .08 0"/></filter>
+        <filter id="bloom"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .45 -.18"/></filter>
+      </defs>
+      <g filter="url(#wash)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">
+        <rect x="-20" y="-20" width="840" height="440" fill="#BFE0EE" stroke="none"/>
+        <path d="M-20 -20h840v150c-120 10-260-12-400 0S120 150-20 140z" fill="#A8D3E6" stroke="none" opacity=".8"/>
+        <circle cx="690" cy="78" r="34" fill="#F6D27A" stroke="#E2B254"/>
+        <path d="M430 206c-40 0-52-40-20-54-14-38 30-62 56-40 6-46 70-56 92-18 30-30 84-10 78 34 40 0 52 52 16 66 18 30-20 52-44 34-20 20-58 16-72-6-26 18-74 8-82-16-10 4-20 2-24 0z" fill="#FFFCF6" stroke="#9EC3D4"/>
+        <path d="M470 196q14-8 30 0M560 184q12-6 26 2" fill="none" stroke="#D3E8F0" stroke-width="5"/>
+        <path d="M-20 252c60-60 140-82 210-58s120-40 200-30 150 60 220 30 140-30 210 10v200H-20z" fill="#CFE5D6" stroke="#A9C7B3"/>
+      </g>
+      <g filter="url(#wob)" stroke="#5A4A44" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <g transform="translate(150 118) scale(.82)"><path d="M24 178h72v6H24z" fill="#BDB3A6"/><rect x="30.9" y="150.0" width="58.2" height="28" fill="#8A7D76"/><path d="M33.9 159.0H86.1" stroke="#C9A98E" stroke-width="2" fill="none"/><rect x="33.5" y="126.0" width="53.0" height="24" fill="#8A7D76"/><path d="M36.5 135.0H83.5" stroke="#C9A98E" stroke-width="2" fill="none"/><rect x="36.1" y="102.0" width="47.8" height="24" fill="#8A7D76"/><path d="M39.1 111.0H80.9" stroke="#C9A98E" stroke-width="2" fill="none"/><rect x="38.7" y="78.0" width="42.6" height="24" fill="#8A7D76"/><path d="M41.7 87.0H78.3" stroke="#C9A98E" stroke-width="2" fill="none"/><rect x="41.3" y="54.0" width="37.4" height="24" fill="#8A7D76"/><path d="M44.3 63.0H75.7" stroke="#C9A98E" stroke-width="2" fill="none"/><rect x="53" y="160" width="14" height="18" rx="2" fill="#66615E"/><path d="M4.0 149.0Q25.3 147.0 33.1 138.0H86.9Q94.7 147.0 116.0 149.0Q60.0 154.0 4.0 149.0z" fill="#66615E"/><path d="M9.0 125.0Q28.4 123.0 35.5 114.0H84.5Q91.6 123.0 111.0 125.0Q60.0 130.0 9.0 125.0z" fill="#66615E"/><path d="M14.0 101.0Q31.5 99.0 37.9 90.0H82.1Q88.5 99.0 106.0 101.0Q60.0 106.0 14.0 101.0z" fill="#66615E"/><path d="M19.0 77.0Q34.6 75.0 40.3 66.0H79.7Q85.4 75.0 101.0 77.0Q60.0 82.0 19.0 77.0z" fill="#66615E"/><path d="M24.0 53.0Q37.7 51.0 42.7 42.0H77.3Q82.3 51.0 96.0 53.0Q60.0 58.0 24.0 53.0z" fill="#66615E"/><path d="M60 42v-38" fill="none" stroke-width="3"/><path d="M56 36h8" fill="none" stroke-width="2"/><path d="M56 32h8" fill="none" stroke-width="2"/><path d="M56 28h8" fill="none" stroke-width="2"/><path d="M56 24h8" fill="none" stroke-width="2"/><path d="M56 20h8" fill="none" stroke-width="2"/><path d="M56 16h8" fill="none" stroke-width="2"/><path d="M56 12h8" fill="none" stroke-width="2"/><circle cx="60" cy="2" r="3" fill="#E2B254"/></g>
+        <g transform="translate(610 180) scale(.7)">
+          <path d="M10 112q60-10 120 0l-14-16H24z" fill="#9CC9A0"/><rect x="26" y="74" width="88" height="22" fill="#FFF6EC"/>
+          <path d="M4 74q66-10 132 0l-18-14H22z" fill="#9CC9A0"/><rect x="34" y="40" width="72" height="20" fill="#FFF6EC"/>
+          <path d="M20 40q50-10 100 0l-18-14H38z" fill="#9CC9A0"/><rect x="48" y="12" width="44" height="14" fill="#FFF6EC"/>
+          <path d="M36 12q34-8 68 0l-14-12H50z" fill="#9CC9A0"/>
+          <path d="M54 0l-8-7M86 0l8-7" stroke="#E2B254" stroke-width="6"/>
+        </g>
+      </g>
+      <g filter="url(#wash)" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">
+        <path d="M-20 302c90-52 210-62 310-36s200 26 300-6 170-20 230 0v160H-20z" fill="#B9DAA5" stroke="#8DB57A"/>
+        <path d="M250 420c40-64 170-100 310-84s210 30 260 20v64z" fill="#A6CF92" stroke="#7FA86C"/>
+        <path d="M470 420c-12-30 30-48 0-72s-60-30-40-58" fill="none" stroke="#F6E3B4" stroke-width="22"/>
+        <path d="M330 344c2-40-4-72-16-98M318 280c-16-8-26-18-30-30M320 268c14-8 26-20 28-34" fill="none" stroke="#7A5A4C" stroke-width="7"/>
+        <path d="M244 236c-26-4-30-40-4-46-6-30 26-44 44-26 10-30 56-30 64 0 26-14 54 8 44 34 30 8 26 46-4 48 4 24-26 36-42 20-14 16-44 14-52-4-18 10-46 2-50-26z" fill="#F7BDB2" stroke="#E39A8D"/>
+        <path d="M272 212c18 8 40 6 52-6M336 196c14 8 32 6 42-4M296 248c12 6 28 6 38-2" fill="none" stroke="#F2A497" stroke-width="9" opacity=".85"/>
+        <path d="M712 334c0-24-2-40-8-54" fill="none" stroke="#7A5A4C" stroke-width="5"/>
+        <path d="M670 290c-20-2-22-30 0-34 0-24 30-30 40-12 14-16 44-6 40 16 20 6 16 34-6 34-6 14-28 16-38 4-12 10-32 6-36-8z" fill="#F2A497" stroke="#D9877A"/>
+        <path d="M120 330q2-10 0-16M126 330q4-10 8-14M200 318q2-8 0-14M600 352q2-10 0-16M606 352q4-8 8-12M560 340q3-9 0-14" fill="none" stroke="#6E9A5C" stroke-width="2.4"/>
+        <rect x="-20" y="352" width="840" height="70" fill="#F6E3B4" stroke="none"/>
+        <path d="M-20 353h840" stroke="#C9A96E" stroke-width="2.4"/>
+        <path d="M-20 384h840" stroke="#C9A96E" stroke-width="2.4" stroke-dasharray="12 10"/>
+      </g>
+      <rect width="800" height="400" filter="url(#bloom)"/>
+      <rect width="800" height="400" filter="url(#paper)"/>
+    </svg>
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="drift" style="animation-duration:60s"><path d="M40 70c0-14 16-20 26-12 6-16 32-16 38 0 14-6 26 4 22 16z" fill="#FFFCF6" stroke="#9EC3D4" stroke-width="2.4" stroke-linejoin="round" opacity=".95"/></g>
+      <g class="drift" style="animation-duration:60s;animation-delay:-32s"><path d="M30 120c0-10 12-16 20-10 6-12 26-12 30 0 10-4 20 2 18 10z" fill="#FFFCF6" stroke="#9EC3D4" stroke-width="2.4" stroke-linejoin="round" opacity=".95"/></g>
+      <g class="float" style="animation-duration:4s"><use href="#i-plane" x="500" y="40" width="70" height="52"/></g>
+      <g class="train">
+        <g stroke="#5A4A44" stroke-width="2.8" stroke-linejoin="round">
+          <path d="M0 316q0-10 10-10h220q46 0 66 44H0z" fill="#FFFCF6"/>
+          <path d="M0 336h292" stroke="#F2A497" stroke-width="7"/>
+          <rect x="20" y="318" width="32" height="13" rx="6" fill="#A8D3E6"/><rect x="66" y="318" width="32" height="13" rx="6" fill="#A8D3E6"/><rect x="112" y="318" width="32" height="13" rx="6" fill="#A8D3E6"/><rect x="158" y="318" width="32" height="13" rx="6" fill="#A8D3E6"/>
+          <path d="M240 314q30 2 42 22h-42z" fill="#A8D3E6"/>
+          <circle cx="262" cy="327" r="2.4" fill="#5A4A44" stroke="none"/><ellipse cx="272" cy="340" rx="5" ry="3" fill="#F7A9A0" stroke="none"/>
+          <circle cx="60" cy="356" r="8" fill="#5A4A44"/><circle cx="220" cy="356" r="8" fill="#5A4A44"/>
+        </g>
+        <g fill="#FFFCF6" stroke="#5A4A44" stroke-width="2" class="steam"><circle cx="40" cy="292" r="7"/><circle cx="24" cy="284" r="5"/></g>
+      </g>
+      <g><g stroke="#5A4A44" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="372.0" cy="307.0" rx="16.8" ry="3.7" fill="#6E9A5C" stroke="none" opacity=".3"/><path d="M364.6 306.0h5.2M374.1 306.0h5.2" stroke-width="3"/><rect x="352.1" y="277.6" width="9.5" height="16.8" rx="3.7" fill="#5E7FA3"/><rect x="382.5" y="277.6" width="9.5" height="16.8" rx="3.7" fill="#5E7FA3"/><path d="M360.4 276.6L359.4 304.9Q372.0 307.1 384.6 304.9L383.6 276.6Q372.0 273.4 360.4 276.6z" fill="#5E7FA3"/><path d="M365.7 275.6L372.0 283.9L378.3 275.6" fill="none" stroke="#FFFCF6" stroke-width="2.7"/><path d="M365.7 275.6L372.0 283.9" fill="none"/><rect x="359.9" y="283.9" width="24.2" height="6.3" rx="1" fill="#C9B27A"/><circle cx="372.0" cy="257.7" r="18.9" fill="#FFE9DC"/><path d="M352.1 261.7C349.1 233.8 394.9 233.8 391.9 261.7Q388.9 251.7 383.9 249.7Q380.0 253.7 376.0 249.7Q372.0 253.7 368.0 249.7Q364.0 253.7 360.1 249.7Q355.1 251.7 352.1 261.7z" fill="#5A4A44"/><circle cx="365.2" cy="260.8" r="2.4" fill="#5A4A44" stroke="none"/><circle cx="378.8" cy="260.8" r="2.4" fill="#5A4A44" stroke="none"/><circle cx="365.8" cy="260.0" r="0.8" fill="#fff" stroke="none"/><circle cx="379.5" cy="260.0" r="0.8" fill="#fff" stroke="none"/><ellipse cx="360.4" cy="267.1" rx="4.0" ry="2.5" fill="#F7A9A0" stroke="none" opacity=".8"/><ellipse cx="383.6" cy="267.1" rx="4.0" ry="2.5" fill="#F7A9A0" stroke="none" opacity=".8"/><path d="M368.9 267.1q3.2 3.2 6.3 0" fill="none" stroke-width="2"/></g><g stroke="#5A4A44" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="410.0" cy="307.0" rx="16.0" ry="3.5" fill="#6E9A5C" stroke="none" opacity=".3"/><path d="M403.0 306.0h5.0M412.0 306.0h5.0" stroke-width="3"/><rect x="391.0" y="279.0" width="9.0" height="16.0" rx="3.5" fill="#F6D27A"/><rect x="420.0" y="279.0" width="9.0" height="16.0" rx="3.5" fill="#F6D27A"/><path d="M399.0 278.0L398.0 305.0Q410.0 307.0 422.0 305.0L421.0 278.0Q410.0 275.0 399.0 278.0z" fill="#F6D27A"/><circle cx="404.0" cy="298.0" r="1.6" fill="#FFFCF6" stroke="none"/><circle cx="415.0" cy="301.0" r="1.6" fill="#FFFCF6" stroke="none"/><circle cx="408.0" cy="303.0" r="1.6" fill="#FFFCF6" stroke="none"/><circle cx="417.0" cy="294.0" r="1.6" fill="#FFFCF6" stroke="none"/><path d="M404.0 277.0L410.0 285.0L416.0 277.0" fill="none" stroke="#FFFCF6" stroke-width="2.6"/><path d="M404.0 277.0L410.0 285.0" fill="none"/><rect x="398.5" y="285.0" width="23.0" height="6.0" rx="1" fill="#F2A497"/><path d="M392.0 260.0q-2 14.0 4 18.0h28.0q6 -4 4 -18.0z" fill="#8A5A44"/><circle cx="410.0" cy="260.0" r="18.0" fill="#FFE9DC"/><path d="M391.1 263.8C388.2 237.3 431.8 237.3 428.9 263.8Q426.1 254.3 421.4 252.4Q417.6 256.2 413.8 252.4Q410.0 256.2 406.2 252.4Q402.4 256.2 398.6 252.4Q393.9 254.3 391.1 263.8z" fill="#8A5A44"/><circle cx="423.5" cy="249.2" r="3.2" fill="#F2A497"/><circle cx="403.5" cy="263.0" r="2.3" fill="#5A4A44" stroke="none"/><circle cx="416.5" cy="263.0" r="2.3" fill="#5A4A44" stroke="none"/><circle cx="404.1" cy="262.2" r="0.8" fill="#fff" stroke="none"/><circle cx="417.1" cy="262.2" r="0.8" fill="#fff" stroke="none"/><ellipse cx="399.0" cy="269.0" rx="3.8" ry="2.4" fill="#F7A9A0" stroke="none" opacity=".8"/><ellipse cx="421.0" cy="269.0" rx="3.8" ry="2.4" fill="#F7A9A0" stroke="none" opacity=".8"/><path d="M407.0 269.0q3.0 3.0 6.0 0" fill="none" stroke-width="2"/></g><g stroke="#5A4A44" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="450.0" cy="307.0" rx="17.3" ry="3.8" fill="#6E9A5C" stroke="none" opacity=".3"/><path d="M442.4 306.0h5.4M452.2 306.0h5.4" stroke-width="3"/><rect x="429.5" y="276.8" width="9.7" height="17.3" rx="3.8" fill="#6E9A5C"/><rect x="460.8" y="276.8" width="9.7" height="17.3" rx="3.8" fill="#6E9A5C"/><path d="M438.1 275.8L437.0 304.9Q450.0 307.1 463.0 304.9L461.9 275.8Q450.0 272.5 438.1 275.8z" fill="#6E9A5C"/><path d="M443.5 274.7L450.0 283.3L456.5 274.7" fill="none" stroke="#FFFCF6" stroke-width="2.8"/><path d="M443.5 274.7L450.0 283.3" fill="none"/><rect x="437.6" y="283.3" width="24.8" height="6.5" rx="1" fill="#5A4A44"/><circle cx="450.0" cy="256.3" r="19.4" fill="#FFE9DC"/><path d="M429.5 260.4C426.5 231.8 473.5 231.8 470.5 260.4Q467.4 250.2 462.3 248.1Q458.2 252.2 454.1 248.1Q450.0 252.2 445.9 248.1Q441.8 252.2 437.7 248.1Q432.6 250.2 429.5 260.4z" fill="#5A4A44"/><circle cx="443.0" cy="259.6" r="2.5" fill="#5A4A44" stroke="none"/><circle cx="457.0" cy="259.6" r="2.5" fill="#5A4A44" stroke="none"/><circle cx="443.6" cy="258.7" r="0.9" fill="#fff" stroke="none"/><circle cx="457.7" cy="258.7" r="0.9" fill="#fff" stroke="none"/><ellipse cx="438.1" cy="266.0" rx="4.1" ry="2.6" fill="#F7A9A0" stroke="none" opacity=".8"/><ellipse cx="461.9" cy="266.0" rx="4.1" ry="2.6" fill="#F7A9A0" stroke="none" opacity=".8"/><path d="M446.8 266.0q3.2 3.2 6.5 0" fill="none" stroke-width="2"/></g><g stroke="#5A4A44" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="490.0" cy="307.0" rx="16.3" ry="3.6" fill="#6E9A5C" stroke="none" opacity=".3"/><path d="M482.9 306.0h5.1M492.0 306.0h5.1" stroke-width="3"/><rect x="470.6" y="278.5" width="9.2" height="16.3" rx="3.6" fill="#F2A497"/><rect x="500.2" y="278.5" width="9.2" height="16.3" rx="3.6" fill="#F2A497"/><path d="M478.8 277.4L477.8 305.0Q490.0 307.0 502.2 305.0L501.2 277.4Q490.0 274.4 478.8 277.4z" fill="#F2A497"/><circle cx="483.9" cy="297.8" r="1.6" fill="#FFFCF6" stroke="none"/><circle cx="495.1" cy="300.9" r="1.6" fill="#FFFCF6" stroke="none"/><circle cx="488.0" cy="302.9" r="1.6" fill="#FFFCF6" stroke="none"/><circle cx="497.1" cy="293.8" r="1.6" fill="#FFFCF6" stroke="none"/><path d="M483.9 276.4L490.0 284.6L496.1 276.4" fill="none" stroke="#FFFCF6" stroke-width="2.7"/><path d="M483.9 276.4L490.0 284.6" fill="none"/><rect x="478.3" y="284.6" width="23.5" height="6.1" rx="1" fill="#F6D27A"/><circle cx="490.0" cy="237.7" r="6.1" fill="#5A4A44"/><circle cx="490.0" cy="259.1" r="18.4" fill="#FFE9DC"/><path d="M470.7 262.9C467.8 235.9 512.2 235.9 509.3 262.9Q506.4 253.3 501.6 251.3Q497.7 255.2 493.9 251.3Q490.0 255.2 486.1 251.3Q482.3 255.2 478.4 251.3Q473.6 253.3 470.7 262.9z" fill="#5A4A44"/><circle cx="503.8" cy="248.1" r="3.3" fill="#F2A497"/><circle cx="483.4" cy="262.1" r="2.3" fill="#5A4A44" stroke="none"/><circle cx="496.6" cy="262.1" r="2.3" fill="#5A4A44" stroke="none"/><circle cx="484.0" cy="261.3" r="0.8" fill="#fff" stroke="none"/><circle cx="497.2" cy="261.3" r="0.8" fill="#fff" stroke="none"/><ellipse cx="478.8" cy="268.3" rx="3.9" ry="2.4" fill="#F7A9A0" stroke="none" opacity=".8"/><ellipse cx="501.2" cy="268.3" rx="3.9" ry="2.4" fill="#F7A9A0" stroke="none" opacity=".8"/><path d="M486.9 268.3q3.1 3.1 6.1 0" fill="none" stroke-width="2"/></g><g stroke="#5A4A44" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="525.0" cy="309.0" rx="12.8" ry="2.8" fill="#6E9A5C" stroke="none" opacity=".3"/><path d="M519.4 308.0h4.0M526.6 308.0h4.0" stroke-width="3"/><rect x="509.8" y="286.4" width="7.2" height="12.8" rx="2.8" fill="#A8D3E6"/><g class="wave" style="transform-origin:533.0px 287.2px"><rect x="531.4" y="276.0" width="6.4" height="11.2" rx="2.4" fill="#A8D3E6"/><circle cx="534.6" cy="274.4" r="2.4" fill="#FFE9DC"/></g><path d="M516.2 285.6L515.4 307.2Q525.0 308.8 534.6 307.2L533.8 285.6Q525.0 283.2 516.2 285.6z" fill="#A8D3E6"/><path d="M520.2 284.8L525.0 291.2L529.8 284.8" fill="none" stroke="#FFFCF6" stroke-width="2.1"/><path d="M520.2 284.8L525.0 291.2" fill="none"/><rect x="515.8" y="291.2" width="18.4" height="4.8" rx="1" fill="#5E7FA3"/><circle cx="525.0" cy="271.2" r="14.4" fill="#FFE9DC"/><path d="M509.8 274.2C507.6 253.0 542.4 253.0 540.2 274.2Q537.9 266.7 534.1 265.1Q531.1 268.2 528.0 265.1Q525.0 268.2 522.0 265.1Q518.9 268.2 515.9 265.1Q512.1 266.7 509.8 274.2z" fill="#5A4A44"/><circle cx="519.8" cy="273.6" r="1.8" fill="#5A4A44" stroke="none"/><circle cx="530.2" cy="273.6" r="1.8" fill="#5A4A44" stroke="none"/><circle cx="520.3" cy="273.0" r="0.6" fill="#fff" stroke="none"/><circle cx="530.7" cy="273.0" r="0.6" fill="#fff" stroke="none"/><ellipse cx="516.2" cy="278.4" rx="3.0" ry="1.9" fill="#F7A9A0" stroke="none" opacity=".8"/><ellipse cx="533.8" cy="278.4" rx="3.0" ry="1.9" fill="#F7A9A0" stroke="none" opacity=".8"/><path d="M522.6 278.4q2.4 2.4 4.8 0" fill="none" stroke-width="2"/></g><g stroke="#5A4A44" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="554.0" cy="309.0" rx="11.8" ry="2.6" fill="#6E9A5C" stroke="none" opacity=".3"/><path d="M548.8 308.0h3.7M555.5 308.0h3.7" stroke-width="3"/><rect x="539.9" y="288.0" width="6.7" height="11.8" rx="2.6" fill="#B9DAA5"/><rect x="561.4" y="288.0" width="6.7" height="11.8" rx="2.6" fill="#B9DAA5"/><path d="M545.9 287.3L545.1 307.3Q554.0 308.7 562.9 307.3L562.1 287.3Q554.0 285.1 545.9 287.3z" fill="#B9DAA5"/><path d="M549.6 286.5L554.0 292.5L558.4 286.5" fill="none" stroke="#FFFCF6" stroke-width="1.9"/><path d="M549.6 286.5L554.0 292.5" fill="none"/><rect x="545.5" y="292.5" width="17.0" height="4.4" rx="1" fill="#F6D27A"/><circle cx="554.0" cy="274.0" r="13.3" fill="#FFE9DC"/><path d="M540.0 276.8C537.9 257.1 570.1 257.1 568.0 276.8Q565.9 269.8 562.4 268.4Q559.6 271.2 556.8 268.4Q554.0 271.2 551.2 268.4Q548.4 271.2 545.6 268.4Q542.1 269.8 540.0 276.8z" fill="#8A5A44"/><circle cx="549.2" cy="276.2" r="1.7" fill="#5A4A44" stroke="none"/><circle cx="558.8" cy="276.2" r="1.7" fill="#5A4A44" stroke="none"/><circle cx="549.6" cy="275.6" r="0.6" fill="#fff" stroke="none"/><circle cx="559.3" cy="275.6" r="0.6" fill="#fff" stroke="none"/><ellipse cx="545.9" cy="280.6" rx="2.8" ry="1.8" fill="#F7A9A0" stroke="none" opacity=".8"/><ellipse cx="562.1" cy="280.6" rx="2.8" ry="1.8" fill="#F7A9A0" stroke="none" opacity=".8"/><path d="M551.8 280.6q2.2 2.2 4.4 0" fill="none" stroke-width="2"/></g></g>
+      <g fill="#F7BDB2" stroke="#D9877A" stroke-width="1.4" opacity=".9">
+        <ellipse class="petal" cx="300" cy="140" rx="6" ry="4"/><ellipse class="petal" style="animation-delay:-2s" cx="380" cy="120" rx="5" ry="3.5"/><ellipse class="petal" style="animation-delay:-4s" cx="520" cy="100" rx="6" ry="4"/><ellipse class="petal" style="animation-delay:-6s" cx="620" cy="130" rx="5" ry="3.5"/><ellipse class="petal" style="animation-delay:-7.5s" cx="220" cy="110" rx="5" ry="3.5"/>
+      </g>
+      </svg>
+  </div>
+  <div class="htxt">
+    <div>
+      <h1>京都・大阪<br>親子春遊</h1>
+      <p>2027/3/30（二）– 4/8（四）・10 天 9 夜・6 人同行</p>
+    </div>
+    <div class="count" aria-live="polite"><span>距離出發還有</span><b id="days">--</b><span id="cdsub">天</span></div>
+  </div>
+</header>
+
+<main>
+<section id="flight" class="wrap">
+  <h2><svg viewBox="0 0 64 48" aria-hidden="true"><use href="#i-plane"/></svg>航班</h2>
+  <div class="flights">
+    <article class="card pass go">
+      <div class="main">
+        <span class="pill">去程・3/30（二）</span>
+        <div class="route"><span class="ap">TPE</span><span class="dash"><svg viewBox="0 0 64 48"><use href="#i-plane"/></svg></span><span class="ap">KIX</span></div>
+        <div>08:20 起飛 → 約 12:10 抵達</div>
+        <div class="small">桃園機場第二航廈出發・建議 06:20 前報到</div>
+      </div>
+      <div class="stub"><span class="small">長榮航空</span><b>BR132</b></div>
+    </article>
+    <article class="card pass back">
+      <div class="main">
+        <span class="pill" style="background:var(--take)">回程・4/8（四）</span>
+        <div class="route"><span class="ap">KIX</span><span class="dash"><svg viewBox="0 0 64 48" style="transform:scaleX(-1)"><use href="#i-plane"/></svg></span><span class="ap">TPE</span></div>
+        <div>13:10 起飛</div>
+        <div class="small">關西機場第一航廈（T1）・10:00 前到機場辦退稅</div>
+      </div>
+      <div class="stub"><span class="small">長榮航空</span><b>BR131</b></div>
+    </article>
+  </div>
+</section>
+
+<section id="days" class="wrap">
+  <h2><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#i-train"/></svg>每日行程</h2>
+  <div class="tabs" role="tablist" aria-label="選擇日期" id="tabs"></div>
+  <div id="day"></div>
+  <p class="draft">時間是草案，出發前會再確認；「必去」是這趟最不想錯過的。雨天備案和候補餐廳是讓大家現場挑的；餐廳已對過當天是否公休，標「要先訂位」的請先訂，營業時間出發前再確認。</p>
+</section>
+
+<section id="transit" class="wrap">
+  <div class="tsec" style="padding:clamp(18px,3vw,32px)">
+  <h2><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#i-train"/></svg>交通小抄</h2>
+  <p class="lead">斷網時看這張就好。建議出發前整段截圖存在手機；標「需確認」的時間和票價，出發前再查一次。</p>
+  <div id="tlist"></div>
+  <h2 style="margin-top:28px"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#i-bag"/></svg>票券攻略：怎麼買最划算</h2>
+  <p class="lead">照這趟行程一段一段算過（2 大 2 小）。結論：大部分天數刷 IC 卡最划算，只有兩樣值得先買。</p>
+  <div class="pg">
+    <article class="pcard"><h3>HARUKA 優惠單程票 <span class="v buy">要買</span></h3>
+      <p>3/30 關西機場 → 京都：大人 ¥2,700／小孩 ¥1,350（2026/11/1 起的新價）。</p>
+      <ul><li>入境日本前在 JR 西日本官網、KKday 或 Klook 買</li><li>到關西機場用護照在售票機換票</li><li>ICOCA&amp;HARUKA 套票已停售，不用找</li></ul></article>
+    <article class="pcard"><h3>大阪地鐵樂遊券 <span class="v maybe">4/2 小孩買</span></h3>
+      <p>平日大人 ¥820、週末 ¥620，小孩 ¥310。只能搭大阪地鐵和市營公車。</p>
+      <ul><li>4/2 大人搭 3 段約 ¥670，刷卡較省；小孩約 ¥340，買樂遊券較省</li><li>當天如果多加梅田或 Kids Plaza，大人也改買</li><li>地鐵站售票機可先買，第一次進站才算日期</li></ul></article>
+    <article class="pcard"><h3>IC 卡（ICOCA／Suica） <span class="v buy">每人一張</span></h3>
+      <p>其他天都直接刷卡：京都巴士、阪急、阪神、地鐵、南海都能用。</p>
+      <ul><li>注意：手機錢包的 IC 卡都是大人票價；小孩要用兒童票卡或買兒童紙本票，才算半價</li><li>兒童 IC 卡要在車站窗口用護照辦，外國旅客能否辦需手動確認</li></ul></article>
+    <article class="pcard"><h3>京都地鐵・巴士一日券 <span class="v skip">不用買</span></h3>
+      <p>大人 ¥1,100／小孩 ¥550。3/31 只搭兩趟巴士（約大人 ¥460），中間叫車，刷卡比較省。</p>
+      <ul><li>京都市巴士計畫在 2027 年度對非市民漲到 ¥360；3/31 還在 2026 年度，出發前再確認</li></ul></article>
+    <article class="pcard"><h3>大阪周遊卡 <span class="v skip">不用買</span></h3>
+      <p>1 日券約 ¥3,500、2 日券約 ¥5,000，只有大人版。你們每天地鐵費大人不到 ¥800，又去過梅田空中庭園，要排很多免費景點才回本。</p></article>
+    <article class="pcard"><h3>JR 關西周遊券／JR Pass <span class="v skip">不用買</span></h3>
+      <p>關西周遊券 1 日 ¥2,800／小孩 ¥1,400，比 HARUKA 單程票還貴；這趟大多搭私鐵和地鐵，JR 用不到。</p></article>
+  </div>
+  <div class="ptip"><b style="font-weight:400">4 人交通費大概（不含計程車）</b>：3/30 約 ¥8,760・3/31 約 ¥1,400・4/1 約 ¥1,960・4/2 約 ¥1,960・4/3 約 ¥2,520・4/5 約 ¥1,760・4/6 約 ¥2,360–2,520・4/7 約 ¥1,440（有去梅田）・4/8 空港急行約 ¥2,920。6 人同行就照 4 大 2 小加上去。</div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="two">
+    <div id="todo">
+      <h2><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#i-bag"/></svg>出發前待辦</h2>
+      <div class="card">
+        <div class="prog"><div class="bar"><i id="pbar" style="width:0"></i></div><span id="ptxt" class="small">0/0</span></div>
+        <ul class="todo" id="todolist"></ul>
+      </div>
+      <p class="draft">打勾只會存在你自己的瀏覽器。</p>
+    </div>
+    <div id="stay">
+      <h2><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#i-castle"/></svg>住宿</h2>
+      <article class="card stay">
+        <h3>京都 Airbnb <span class="pill">2 晚</span></h3>
+        <dl>
+          <dt>入住</dt><dd>3/30（二）15:00</dd>
+          <dt>退房</dt><dd>4/1（四）10:00</dd>
+          <dt>地址</dt><dd>406-1 Higashimaechō 3A, Shimogyō-ku, Kyoto 600-8074</dd>
+          <dt>怎麼去</dt><dd>京都車站搭地鐵，每人 ¥220，門到門約 20–30 分鐘（四條烏丸附近）</dd>
+        </dl>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=406-1%20Higashimaecho%20Shimogyo-ku%20Kyoto">在地圖打開</a>
+      </article>
+      <article class="card stay">
+        <h3>大阪 Airbnb <span class="pill" style="background:var(--take)">7 晚</span></h3>
+        <dl>
+          <dt>入住</dt><dd>4/1（四）16:00</dd>
+          <dt>退房</dt><dd>4/8（四）11:00</dd>
+          <dt>名稱</dt><dd>Wonderful Experience（Rivière Dotonbori）</dd>
+          <dt>地址</dt><dd>大阪府大阪市中央區西心齋橋 2-13-5</dd>
+          <dt>小提醒</dt><dd>走路約 8 分鐘到難波；房東會在入住前一天告知入住方式</dd>
+        </dl>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-13-5">在地圖打開</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Ann 家的 2027 京阪春遊・一起玩得開心 🌸</div></footer>
+
+<script>
+document.documentElement.lang='zh-Hant-TW';
+{
+const M=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const TAG={fly:'飛機',rail:'電車',sub:'地鐵',bus:'巴士',taxi:'計程車',walk:'步行',eat:'吃飯',stay:'住宿'};
+const DAYS=[
+ {d:'3/30',rain:[['京都車站大樓','室內逛街，大階梯可看夜景','京都駅ビル']],food:[['老香港酒家 京都','港式點心・Tabelog 3.52（2024 資料）・四條站走 2 分・6 人建議先訂位，公休日需確認','老香港酒家 京都','要先訂位'],['和醸良麺 すがり','沾麵・Tabelog 3.66（2024 資料）・四條站走 5 分・排隊型小店，6 人可能分開坐','和醸良麺 すがり']],w:'二',icon:'i-plane',title:'出發！京都夜櫻',stay:'京都 Airbnb',items:[
+  ['06:20','fly','桃園機場第二航廈報到','長榮櫃檯，4 人護照備好'],
+  ['08:20','fly','BR132 起飛','',0,'',1],
+  ['12:10','fly','抵達關西機場','入境出示 Visit Japan Web QR Code'],
+  ['約 13:30','rail','HARUKA 關西機場 → 京都車站','約 75–80 分鐘'],
+  ['15:00','sub','地鐵到 Airbnb 入住','每人 ¥220，約 20–30 分鐘',0,'京都車站'],
+  ['晚上','walk','圓山公園 祇園枝垂櫻 夜櫻','打燈日期 2–3 月公布後再確認',1,'円山公園'],
+  ['晚上','walk','祇園白川 沿岸散步','剛下飛機，小孩累了就早點回去',0,'祇園白川'],
+  ['晚上','walk','高瀬川（木屋町通）夜櫻','過鴨川就到河原町，沿著高瀬川看櫻花，順路走回四條烏丸的 Airbnb',0,'高瀬川 木屋町通 桜']]},
+ {d:'3/31',rain:[['京都鐵道博物館','小孩最愛，可看真的列車','京都鉄道博物館'],['京都水族館','和鐵道博物館同在梅小路公園','京都水族館']],food:[['阿古屋茶屋','茶泡飯吃到飽・Tabelog 3.46・無公休・11:00–17:00・當天早上可預約時段・清水寺走路可到','阿古屋茶屋','當天預約']],w:'三',icon:'i-temple',title:'金閣寺＋清水寺',stay:'京都 Airbnb（續住）',items:[
+  ['08:15','bus','從 Airbnb 出發到金閣寺','櫻花季巴士常客滿，時間抓寬一點'],
+  ['09:00','walk','金閣寺','一開門就入場・大人 ¥500、小學生 ¥300',1,'金閣寺'],
+  ['10:30','taxi','金閣寺 → 清水寺','約 25 分鐘，一台約 ¥4,100'],
+  ['12:00','eat','清水寺・祇園一帶午餐','親子餐廳整理中'],
+  ['13:30','walk','清水寺','',1,'清水寺'],
+  ['15:00','walk','二年坂・三年坂 散步','',0,'二年坂'],
+  ['傍晚','bus','回 Airbnb，附近吃晚餐','巴士或計程車']]},
+ {d:'4/1',rain:[['難波 Parks','室內商場，等入住時可以休息','なんばパークス'],['梅田百貨＋地下街','阪急、阪神、大丸等百貨用地下街連在一起，下雨不用撐傘；先把行李寄放好再去','梅田 地下街']],food:[['はり重 グリル','洋食・Tabelog 3.43・週二公休（週四有開）・可網路訂位・歡迎小孩和推車・難波站走 3 分','はり重グリル 道頓堀','要先訂位'],['自由軒 難波本店','名物咖哩・週一公休・11:00–20:00・難波站走 3 分','自由軒 難波本店'],['HARBS 阿倍野 HARUKAS 店','水果千層蛋糕・近鐵本店 Wing 館 3 樓，跟展望台同一棟・10:00 開始，打烊時間需確認・常排隊','ハーブス 近鉄あべのハルカス店','不能訂位']],w:'四',icon:'i-train',title:'京都 → 大阪搬家日',stay:'大阪 Airbnb',items:[
+  ['10:00','stay','京都 Airbnb 退房',''],
+  ['上午','rail','移動到大阪（難波一帶）','阪急烏丸站或 JR 京都車站出發，出發前確認'],
+  ['中午','eat','難波吃午餐，先寄放行李',''],
+  ['16:00','stay','大阪 Airbnb 入住','Rivière Dotonbori'],
+  ['晚上','walk','道頓堀 固力果看板','',1,'道頓堀 グリコサイン'],
+  ['晚上（備案）','sub','阿倍野 HARUKAS 300 展望台','不去道頓堀就改來這裡看大阪夜景；在天王寺，難波搭御堂筋線約 10 分鐘；門票與營業時間出發前確認',0,'あべのハルカス ハルカス300']]},
+ {d:'4/2',rain:[['Kids Plaza 大阪','兒童博物館，室內玩一整個下午，在天神橋筋附近','キッズプラザ大阪'],['大阪今昔館','天神橋筋六丁目站旁，室內重現江戶時代街道','大阪くらしの今昔館']],food:[['木津 魚市食堂','海鮮丼・6:00–13:00 賣完就關・週三公休（週五有開）・大國町站走 4 分','木津 魚市食堂'],['中村屋','可樂餅・只能外帶，對面有座位・週日與國定假日休・9:00–18:30・南森町站走 1 分','天神橋 中村屋 コロッケ']],w:'五',icon:'i-bag',title:'木津市場＋天神橋筋商店街',stay:'大阪 Airbnb',items:[
+  ['早上','sub','地鐵到大國町站','1 號出口走路約 3 分鐘到市場'],
+  ['上午','walk','木津市場','批發市場，早上去，很多店中午前後就收；營業日出發前確認',1,'木津市場'],
+  ['中午前','sub','惠美須町站 → 堺筋線 → 天神橋筋六丁目','木津市場走到惠美須町站約 7 分鐘（1-B 出口），堺筋線直達不用轉車'],
+  ['下午','walk','天神橋筋商店街','從北邊一路逛回南森町',1,'天神橋筋商店街']]},
+ {d:'4/3',rain:[['神戶 Harborland umie','港邊室內商場','umie 神戸'],['神戶麵包超人兒童博物館','在 Harborland 旁，適合小小孩','神戸アンパンマンこどもミュージアム']],food:[['老祥記','元祖豬肉包・週三公休（週六有開）・10:00–18:00・店內 15 席・只能預約外帶','老祥記 南京町'],['南京町','神戶中華街，小吃很多','南京町']],w:'六',icon:'i-kobe',title:'神戶一日遊',stay:'大阪 Airbnb',items:[
+  ['白天','rail','大阪 → 神戶','行程細節安排中'],
+  ['晚上','walk','神戶夜景','',1,'神戸 夜景']]},
+ {d:'4/4',rain:[['照常出發','遊覽車行程，帶輕便雨衣']],food:[['北極星 心齋橋本店','蛋包飯始祖・無公休（12/31、1/1 除外）・11:30–21:30・歡迎小孩、有包廂・Tabelog 寫不收訂位・離大阪 Airbnb 很近','北極星 心斎橋本店','不能訂位']],w:'日',icon:'i-train',title:'天橋立一日遊（KKday）',stay:'大阪 Airbnb',items:[
+  ['早上','bus','大阪集合，搭遊覽車出發','集合時間與地點依 KKday 訂購的行程；坐車讓腿休息'],
+  ['中午','walk','天橋立','傘松公園「股のぞき」倒著看天橋立',1,'天橋立'],
+  ['傍晚','bus','搭遊覽車回大阪','車程較長，晚餐在住處附近輕鬆吃']]},
+ {d:'4/5',rain:[['天保山 Marketplace','海遊館旁的室內商場','天保山マーケットプレース']],food:[['浪花美食橫丁','天保山商場裡的大阪小吃街','なにわ食いしんぼ横丁']],w:'一',icon:'i-fish',title:'海遊館',stay:'大阪 Airbnb',items:[
+  ['上午','sub','海遊館','平日人較少，仍建議先在官網買指定時段 e 票',1,'海遊館'],
+  ['下午','walk','天保山一帶','',0,'天保山マーケットプレース']]},
+ {d:'4/6',rain:[['照常入園','帶輕便雨衣，下雨時人潮可能較少']],food:[['環球城市大道 CityWalk','園外餐廳多，晚餐可在這裡吃','ユニバーサル・シティウォーク大阪']],w:'二',icon:'i-globe',title:'大阪環球影城',stay:'大阪 Airbnb',items:[
+  ['開園前 1 小時','rail','到環球影城門口排隊','門票 2027/1/31 起開賣，越早買越便宜',0,'ユニバーサル・スタジオ・ジャパン'],
+  ['全天','walk','環球影城','春假旺季，建議加購快速通關',1],
+  ['入園後','walk','任天堂世界','可能要整理券，早上就會發完']]},
+ {d:'4/7',rain:[['心齋橋筋商店街','有屋頂，下雨也能逛','心斎橋筋商店街'],['梅田百貨＋地下街','阪急、阪神、大丸等百貨用地下街連在一起，下雨不用撐傘；難波搭御堂筋線約 10 分鐘','梅田 地下街']],food:[['自由軒 難波本店','名物咖哩・週三有開（週一公休）・11:00–20:00','自由軒 難波本店'],['黑門市場','海鮮、小吃','黒門市場'],['HARBS 大丸梅田店','水果千層蛋糕・大丸梅田 6 樓，JR 大阪站走 1 分・11:00–20:00（內用最後點餐 19:30）・公休跟百貨・常排隊','ハーブス 大丸梅田店','不能訂位']],w:'三',icon:'i-bag',title:'心齋橋＋黑門市場',stay:'大阪 Airbnb',items:[
+  ['上午','walk','黑門市場','',0,'黒門市場'],
+  ['下午','walk','心齋橋採買免稅品','收據集中保管，同一張收據的商品不要拆開',0,'心斎橋筋商店街'],
+  ['晚上','eat','焼肉力丸 道頓堀店','需事先預約',1,'焼肉力丸 道頓堀店']]},
+ {d:'4/8',w:'四',icon:'i-plane',title:'帶著回憶回家',stay:'',items:[
+  ['08:30','stay','大阪 Airbnb 退房','最晚 11:00'],
+  ['約 09:00','rail','南海 Rapi:t 難波 → 關西機場','出發前確認時刻',0,'なんば駅 南海'],
+  ['10:00','fly','到關西機場 T1 辦退稅','先帶免稅品、護照、收據到海關自助機，再去長榮櫃檯託運',1],
+  ['13:10','fly','BR131 起飛回台灣','']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=document.getElementById('tabs'),box=document.getElementById('day');
+tabs.innerHTML=DAYS.map((x,i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="false" aria-controls="day"><b>${x.d}</b><span>週${x.w}</span></button>`).join('');
+const altList=(arr)=>arr.map(([n,t,q,r])=>`<li><span>${esc(n)}${r?` <b class="rsv${r==='不能訂位'?' no':''}">${esc(r)}</b>`:''}</span>${t?`<em>${esc(t)}</em>`:''}${q?`<a href="${M(q)}">📍 地圖：${esc(n)}</a>`:''}</li>`).join('');
+function alt(x){if(!x.rain&&!x.food)return '';return `<div class="alts pop">${x.rain?`<details class="card alt rain" open><summary>☔ 雨天備案</summary><ul>${altList(x.rain)}</ul></details>`:''}${x.food?`<details class="card alt food" open><summary>🍜 候補餐廳</summary><ul>${altList(x.food)}</ul></details>`:''}</div>`}
+function show(i,focus){
+  const x=DAYS[i];
+  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  const li=x.items.map(([t,k,w,n,must,q])=>`<li class="${must?'must':''}"><span class="t"><span>${esc(t)}</span></span><span class="dot"></span><div class="item"><div class="row"><span class="tag ${k}">${TAG[k]}</span><span class="what">${esc(w)}</span>${must?'<span class="star">必去</span>':''}</div>${n?`<div class="note">${esc(n)}</div>`:''}${q?`<a href="${M(q)}">📍 地圖：${esc(w)}</a>`:''}</div></li>`).join('');
+  box.innerHTML=`<div class="card dhead pop"><svg viewBox="0 0 80 64" aria-hidden="true"><use href="#${x.icon}"/></svg><div><div class="n">Day ${i+1}・${x.d}（${x.w}）</div><h3>${esc(x.title)}</h3><div class="small">${x.stay?'住 '+esc(x.stay):'回台灣'}</div></div></div><ul class="tl pop">${li}</ul>${alt(x)}`;
+  const tl=box.querySelector('.tl'),w=Math.max(52,...[...box.querySelectorAll('.t>span')].map(e=>Math.ceil(e.getBoundingClientRect().width)));
+  tl.style.setProperty('--tw',w+'px');tl.style.setProperty('--x',(w+12+9-1.5)+'px');
+  if(focus){tabs.children[i].focus();tabs.children[i].scrollIntoView({block:'nearest',inline:'center'})}
+  try{localStorage.setItem('kt-day',i)}catch(e){}
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show([...tabs.children].indexOf(b))});
+tabs.addEventListener('keydown',e=>{const c=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight')show(Math.min(c+1,DAYS.length-1),1);if(e.key==='ArrowLeft')show(Math.max(c-1,0),1)});
+let start=0;try{start=+localStorage.getItem('kt-day')||0}catch(e){}
+const today=new Date(),td=(today.getMonth()+1)+'/'+today.getDate();
+if(today.getFullYear()===2027){const k=DAYS.findIndex(x=>x.d===td);if(k>=0)start=k}
+show(Math.min(start,DAYS.length-1));
+
+/* countdown */
+const dep=new Date('2027-03-30T08:20:00+08:00');
+function tick(){const ms=dep-new Date();const d=Math.floor(ms/864e5);const el=document.getElementById('days'),sub=document.getElementById('cdsub');
+ if(ms<=0){el.textContent='出發囉';sub.textContent='玩得開心！'}else{el.textContent=d;sub.textContent='天 '+Math.floor(ms%864e5/36e5)+' 小時'}}
+tick();setInterval(tick,6e4);
+
+/* transit */
+const TR=[
+ ['3/30','二','i-plane',[['桃園 T2 → 關西機場','fly','長榮 BR132','08:20 → 約 12:10','6 人護照備好'],['關西機場 → 京都車站','rail','JR 特急 HARUKA','約 75–80 分','單程票 大人 ¥2,700／小孩 ¥1,350'],['京都車站 → 京都 Airbnb','sub','京都地鐵（往四條）','門到門 20–30 分','每人 ¥220（房東提供）'],['Airbnb → 圓山公園 → 祇園白川 → 高瀬川','walk','散步，累了叫計程車','需確認','晚上看夜櫻，順路走回四條烏丸']]],
+ ['3/31','三','i-temple',[['Airbnb → 金閣寺','bus','市巴士（京都車站搭 205／101）','約 45 分','大人 ¥230／小孩 ¥120；櫻花季常客滿'],['金閣寺 → 清水寺','taxi','計程車','約 25 分','一台約 ¥4,100；6 人要兩台'],['清水寺 → Airbnb','bus','市巴士或計程車','需確認','回四條烏丸一帶']]],
+ ['4/1','四','i-train',[['京都 Airbnb → 大阪梅田','rail','阪急京都線（烏丸站上車，直達不用換車）','約 45 分','大人 ¥410／小孩 ¥210；比 JR 便宜'],['大阪梅田 → 難波','sub','地鐵御堂筋線','約 10 分','大人 ¥240／小孩 ¥120'],['晚上備案：難波 → 天王寺','sub','地鐵御堂筋線','約 10 分','阿倍野 HARUKAS 300／HARBS']]],
+ ['4/2','五','i-bag',[['Airbnb → 大國町','sub','地鐵（御堂筋線或四橋線）','約 5 分','大人 ¥190／小孩 ¥100；1 號出口走 3 分到木津市場'],['木津市場 → 惠美須町站','walk','步行','約 7 分','1-B 出口'],['惠美須町 → 天神橋筋六丁目','sub','地鐵堺筋線（直達）','需確認','不用轉車'],['天神橋筋 → 回 Airbnb','sub','地鐵（堺筋線轉車）','需確認','約 ¥240 上下；小孩建議買樂遊券 ¥310']]],
+ ['4/3','六','i-kobe',[['大阪難波 → 神戶三宮','rail','阪神難波線快速急行（直達不用換車）','約 41 分','大人 ¥420／小孩 ¥210；樂遊券不能用'],['神戶夜景 → 回大阪','rail','阪神線回大阪難波','約 41 分','大人 ¥420／小孩 ¥210；隔天要坐遊覽車，別太晚']]],
+ ['4/4','日','i-train',[['Airbnb → 遊覽車集合點','bus','依 KKday 行程','需確認','集合時間、地點看訂購確認信']]],
+ ['4/5','一','i-fish',[['難波 → 大阪港站','sub','地鐵（本町轉中央線）','約 20 分','大人 ¥290／小孩 ¥150；下車走到海遊館']]],
+ ['4/6','二','i-globe',[['難波一帶 → 環球城市站','rail','到西九條轉 JR 夢咲線（櫻島線）','約 26–28 分','約大人 ¥390–420／小孩 ¥200–210（看從哪站上車）；開園前 1 小時到']]],
+ ['4/7','三','i-bag',[['黑門市場、心齋橋','walk','步行為主','—','離住處近'],['雨天：難波 → 梅田','sub','地鐵御堂筋線','約 10 分','百貨用地下街相連']]],
+ ['4/8','四','i-plane',[['難波 → 關西機場','rail','南海空港急行（最省）或 Rapi:t（有對號座）','空港急行約 51 分／Rapi:t 約 34 分','空港急行 大人 ¥970／小孩 ¥490；Rapi:t 大人約 ¥1,410（小孩需確認）'],['關西機場 T1 → 台灣','fly','長榮 BR131','13:10 起飛','10:00 前到，先退稅再託運']]]
+];
+document.getElementById('tlist').innerHTML=TR.map(([d,w,ic,rows])=>`<article class="tday"><h3><span class="dd">${d}（${w}）</span>${esc(DAYS.find(x=>x.d===d)?.title||'')}<svg viewBox="0 0 80 64" aria-hidden="true"><use href="#${ic}"/></svg></h3><div style="overflow-x:auto"><table class="ttab"><thead><tr><th>路段</th><th>怎麼搭</th><th>時間</th><th>費用／備註</th></tr></thead><tbody>${rows.map(([a,k,h,t,n])=>`<tr><td class="seg">${esc(a)}</td><td class="how"><span class="tag ${k}">${TAG[k]}</span>${esc(h)}</td><td class="tm${t==='需確認'?' chk':''}">${esc(t)}</td><td class="nt">${esc(n)}</td></tr>`).join('')}</tbody></table></div></article>`).join('');
+
+/* todo */
+const TODO=[
+ ['全家護照效期、英文姓名和機票一致','現在'],
+ ['大阪環球影城門票＋快速通關','2027/1/31 中午起開賣'],
+ ['預約焼肉力丸 道頓堀店','開放預約時間待確認'],
+ ['投保旅遊不便險／平安險','出發前至少 7 天'],
+ ['KKday 租 WiFi 機（3/30–4/8）',''],
+ ['KKday 天橋立一日遊（4/4，6 人）','看集合地點、時間和是否含午餐'],
+ ['確認祇園夜櫻打燈日期','2–3 月公布'],
+ ['換日圓現金','分批換'],
+ ['4 人都填好 Visit Japan Web','出發前'],
+ ['收好免稅品收據，回程放隨身行李','4/8 退稅用']];
+let done={};try{done=JSON.parse(localStorage.getItem('kt-todo')||'{}')}catch(e){}
+const ul=document.getElementById('todolist');
+ul.innerHTML=TODO.map(([t,s],i)=>`<li><label><input type="checkbox" id="td${i}" ${done[i]?'checked':''}><span>${esc(t)}${s?`<em>${esc(s)}</em>`:''}</span></label></li>`).join('');
+function prog(){const n=ul.querySelectorAll('input:checked').length;document.getElementById('pbar').style.width=(n/TODO.length*100)+'%';document.getElementById('ptxt').textContent=n+'/'+TODO.length}
+ul.addEventListener('change',e=>{const i=e.target.id.slice(2);done[i]=e.target.checked;try{localStorage.setItem('kt-todo',JSON.stringify(done))}catch(_){}prog()});
+prog();
+
+/* nav highlight, no per-pixel scroll work */
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+['home','flight','days','transit','todo','stay'].forEach(id=>io.observe(document.getElementById(id)));
+}
+</script>
+
+</body></html>
